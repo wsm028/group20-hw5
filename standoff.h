@@ -25,6 +25,7 @@ using namespace std;
   Declare the methods and variables to be defined and used elsewhere in the program
   */
 
+
 // Method to get a random number between 1 and a given parameter value X, inclusive
 // This will be used to determine whether or not a player's shot hits the intended target
 // If the int returned by this method is 1, that indicates that the target was hit by the shot
@@ -32,6 +33,14 @@ bool get_shot_result(
   int accuracy
 );
 
+
+// Method for any player shooting another player;
+//  Actually updates the variables that control whether a player is alive or dead
+void shoot_player(
+  bool* players[],
+  int target_index,
+  int accuracy
+);
 
 
 // Method for checking if there are at least two players in the game currently alive
@@ -72,6 +81,28 @@ void Charlie_shoots(
   bool A_alive,
   bool B_alive
 );
+
+
+// Method for increasing the score of the winning player player at the end of a round
+void update_score(
+  bool* alive_players[],
+  int* player_scores[]
+);
+
+
+// Method for resetting all players to "alive" at the beginning of a round
+void reset_alive(
+  bool* players[]
+);
+
+// Method for reseting the scores of all the players to 0 at the beginning of a set
+void reset_score(
+  int* player_scores[]
+);
+
+
+// Method for finding the percent win rate of a given player at the end of a set
+void get_win_rate();
 
 
 // Method for running a single round of the game

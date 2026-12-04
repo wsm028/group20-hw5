@@ -8,6 +8,7 @@
 #include <ctime>
 
 // header files to include
+#include "standoff.h"
 
 // use the standard namespace
 using namespace std;
