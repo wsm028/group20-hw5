@@ -107,10 +107,10 @@ bool at_least_two_alive(
     players_alive+=1;
   }
   if (B_alive == true) {
-    players_alive+=1
+    players_alive+=1;
   }
   if (C_alive == true) {
-    players_alive+=1
+    players_alive+=1;
   }
   
   // TESTING
