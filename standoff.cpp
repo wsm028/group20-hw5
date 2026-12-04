@@ -47,7 +47,7 @@ bool get_shot_result(
 
   // set result equal to (a random number % accuracy) + 1
   // this will ensure that the value of result is between 1 and accuracy, inclusive
-  result = (rand() % accuracy) + 1
+  result = (rand() % accuracy) + 1;
 
   // if result == 1, the shot hit. Return true.
   if (result == 1) {
@@ -83,7 +83,7 @@ void shoot_player(
 
   // if the shot hit, then set the value at the target index in the player
   // index to false
-  if shot_hit {
+  if (shot_hit) {
     *players[target_index] = false;
   }
 
@@ -107,10 +107,10 @@ bool at_least_two_alive(
     players_alive+=1;
   }
   if (B_alive == true) {
-    players_alive+=1
+    players_alive+=1;
   }
   if (C_alive == true) {
-    players_alive+=1
+    players_alive+=1;
   }
   
   // TESTING
@@ -119,12 +119,13 @@ bool at_least_two_alive(
   // Use an assert statement here to ensure that players_alive is never 0 here. 
 
   // if players_alive > 1, return true.
-  if (players_alive > 1):
+  if (players_alive > 1) {
     return true;
-
+  }
   // otherwise, return false.
-  else:
-    return false;  
+  else {
+    return false;
+  }  
 }
 
 

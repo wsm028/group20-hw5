@@ -56,13 +56,50 @@ using namespace std;
 // main method
 int main()
 {
+  // Seed the random-number generator once when the program begins.
+  // The shooting methods use rand() to determine whether each shot hits.
+  srand(static_cast<unsigned int>(time(0)));
+
+  // The game has exactly three players: Aaron, Bob, and Charlie.
+  // The same order is used in both pointer arrays throughout the program.
+  const int PLAYER_COUNT = 3;
+
+  // Create an array of pointers that stores whether each player is alive.
+  // The elements are initialized to true so that the first round begins with
+  // Aaron, Bob, and Charlie all alive.
+  bool** aliveArray = new bool*[PLAYER_COUNT];
+  for (int index = 0; index < PLAYER_COUNT; index++) {
+    aliveArray[index] = new bool(true);
+  }
+
+  // Create an array of pointers that stores each player's score.
+  // The elements are initialized to 0 because no rounds have been completed.
+  int** scoreArray = new int*[PLAYER_COUNT];
+  for (int index = 0; index < PLAYER_COUNT; index++) {
+    scoreArray[index] = new int(0);
+  }
 
   // call the method that runs a set of the game, for all rounds of which Aaron uses strategy one.
+  // Passing false tells game_set that Aaron should use strategy one.
+  game_set(scoreArray, aliveArray, false);
 
   // call the method that runs a set of the game, for all rounds of which Aaron use strategy two.
+  // Passing true tells game_set that Aaron should use strategy two.
+  game_set(scoreArray, aliveArray, true);
   
   // before the program ends, deallocate all pointer objects
   //    These pointer object should just be aliveArray and scoreArray
+  // Delete each player value before deleting the arrays that hold their pointers.
+  // This prevents the dynamically allocated memory from being left behind.
+  for (int index = 0; index < PLAYER_COUNT; index++) {
+    delete aliveArray[index];
+    delete scoreArray[index];
+  }
+
+  // Delete the two pointer arrays after all of their individual elements have
+  // been released.
+  delete[] aliveArray;
+  delete[] scoreArray;
   
   // return statement at the end of the main method
   // If the program reaches this point, return 0;
