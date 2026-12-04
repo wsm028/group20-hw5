@@ -35,10 +35,31 @@ int C_accuracy = 1;
   */
 
 
-// !!!!!!!!!!!!! DECLARE THIS IN standoff.h !!!!!!!!!!!!!!
 // Method to get a random number between 1 and a given parameter value X, inclusive
 // This will be used to determine whether or not a player's shot hits the intended target
 // If the int returned by this method is 1, that indicates that the target was hit by the shot
+bool get_shot_result(
+    int accuracy
+  ) {
+
+  // declare a new int variable
+  int result;
+
+  // set result equal to (a random number % accuracy) + 1
+  // this will ensure that the value of result is between 1 and accuracy, inclusive
+  result = (rand() % accuracy) + 1
+
+  // if result == 1, the shot hit. Return true.
+  if (result == 1) {
+    return true;
+  }
+
+  // if result != 1, the shot did not hit. Return false.
+  else {
+    return false;
+  }
+
+}
 
 
 // Method for checking if there are at least two players in the game currently alive
@@ -48,10 +69,34 @@ bool at_least_two_alive(
     bool A_alive,
     bool B_alive,
     bool C_alive
-    ) {
+  ) {
 
-  // Method implementation goes here
+  // new int variable to contain the number of players currently alive
+  int players_alive = 0;
+
+  // for each player that is currently alive, increase players_alive by 1
+  if (A_alive == true) {
+    players_alive+=1;
+  }
+  if (B_alive == true) {
+    players_alive+=1
+  }
+  if (C_alive == true) {
+    players_alive+=1
+  }
   
+  // TESTING
+  // Invariant - players_alive should never be 0 at this point. 
+  // If players_alive == 0, something has gone wrong.
+  // Use an assert statement here to ensure that players_alive is never 0 here. 
+
+  // if players_alive > 1, return true.
+  if (players_alive > 1):
+    return true;
+
+  // otherwise, return false.
+  else:
+    return false;  
 }
 
 
