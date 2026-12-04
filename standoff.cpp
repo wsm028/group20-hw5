@@ -12,6 +12,9 @@
 #include <assert.h>
 #include <ctime>
 
+#include <string>
+#include <cmath>
+
 // use the standard namespace
 using namespace std;
 
@@ -160,18 +163,53 @@ bool at_least_two_alive(
   }
 }
 
+// unit test driver for the at_least_two_alive method
+void unitTest_at_least_two_alive() {
+
+  // Test the at_least_two_alive function for all possible combinations of which players are alive
+  //    For each test, print which players are dead and which are alive,
+  //    and use an assert statement to ensure that the correct test result is reached;
+  //    print "test passed" after each assert statement, on the assumption that the line which
+  //    prints "test passed" won't be reached if the test fails.
+
+  // I think I should be able to use a for loop with a few modulus operations and string variables that
+  //  are set to "alive" or "dead" on each iteration so that I don't have to type out every single
+  //  case by hand.
+
+  // there should be 8 possible combinations of which players are alive and which are dead.
+  //    !!!!!!!! - This would break if more players were added to the game,
+  //               but I'm not worried about that right now.
+
+  // boolean variables that contain whether a given player is dead or alive on a certain round
+  bool Aaron_alive;
+  bool Bob_alive;
+  bool Charlie_alive;
+
+  // for loop that repeats 8 times
+  for (int i = 0; i < 8; i++) {
+
+    // set all players to alive by default
+    Aaron_alive = true;
+    Bob_alive = true;
+    Charlie_alive = true;
+
+    // if (i+1) is greater than 4, charlie is dead.
+
+    //
+
+    //
+
+    // UNFINISHED
+
+
+  }
+   
+
+}
+
 
 /* 
-  The instructins for this assignment say that the "player_shoots" functions should be implemented
-  with only two parameters, one for whether each of the other players is alive.
-  However, in this implementation, we must also pass a pointer array that tracks which players
-  are alive into the method so that the method can update which players are alive if a shot
-  successfully removes a player from the game.
-  I belive that this is sufficiently critical to the program working correctly that even though it
-  goes against the requirements described, I'm doing it anyway.
-
-  Actually, nevermind. We're using addresses instead.
-
+  
   IMPORTANT
   When the "player_shoots" functions are called, the bool& values that get passed in should be
   the value stored at the index that is itself stored in aliveArray[player_index];
@@ -318,6 +356,29 @@ void reset_score(
 }
 
 
+// Method for finding the percent win rate of a given player at the end of a set
+void print_win_rate(
+    int* player_scores[],
+    int player_index,
+    int total_rounds,
+    string player_name
+  ) {
+
+  // cast the player's score and the total number of rounds to double variables
+  double double_score = static_cast<double>(*player_scores[player_index]);
+  double double_total_rounds = static_cast<double>(total_rounds);
+  
+  // calculate the win rate of the given player as a percentage
+  double percent_wins = (std::floor((double_score / double_total_rounds) * 100.0) / 100.0);
+
+  // print the output
+  cout << player_name << " won " << *player_scores[player_index] << "/" << total_rounds
+      << " duels, or " << percent_wins << endl;
+  
+}
+
+
+
 
 // Method for running a single round of the game
 //    reset certain values (whether players are dead or alive) to default before each round
@@ -384,6 +445,9 @@ void game_round(
 
 }
 
+
+
+
 // Method for running a set of the game 
 //    run a series of X (parameter) rounds, calculate stats for who won/lost the most, etc.
 //    one parameter that indicates whether Aaron will use strategy one or strategy two
@@ -393,15 +457,36 @@ void game_round(
 void game_set(
     int* points[],
     bool* players_alive[],
-    bool Aaron_strat2
+    bool Aaron_strat2,
+    int num_rounds
   ) {
 
   // reset the total points of all players to 0
   reset_score(points);
 
+  // for loop that runs a number of times equal to num_rounds
+  for (int i = 0; i < num_rounds; i++) {
 
+    // for each iteration of the loop, run a round of the game
+    game_round(points, players_alive, Aaron_strat2);
+
+  }
+
+  // TESTING
+  // Might be useful to add an assert statement here to check that the total number of points
+  // that all players have is actually equal to num_rounds
+  int total_points = 0;
+  for (int* player_points : points) {
+    total_points += *player_points;
+  }
+  assert((total_points == num_rounds) && "Somehow an incorrect number of rounds was run in the set");
 
   // calculate and print the average win rate of each player
+  //  use num_rounds as the total number of rounds won
+  print_win_rate(points, 0, num_rounds, "Aaron");
+  print_win_rate(points, 1, num_rounds, "Bob");
+  print_win_rate(points, 2, num_rounds, "Charlie");
+
 
 }
 

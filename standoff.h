@@ -18,6 +18,9 @@
 #include <assert.h>
 #include <ctime>
 
+#include <string>
+#include <cmath>
+
 // use the standard namespace
 using namespace std;
 
@@ -52,6 +55,8 @@ bool at_least_two_alive(
   bool C_alive
 );
 
+// unit test driver for the at_least_two_alive method
+void unitTest_at_least_two_alive();
 
 // Method for Aaron shooting using strategy 1 
 //  (the same as the others; shoot at the best shot left alive other than yourself)
@@ -60,6 +65,8 @@ void Aaron_shoots1(
   bool C_alive
 );
 
+// unit test driver for the Aaron_shoots1 method
+void unitTest_Aaron_shoots1();
 
 // Method for Aaron shooting using strategy 2
 //  (If Bob and Charlie are both still alive, hold your fire and let them attack each other)
@@ -68,6 +75,8 @@ void Aaron_shoots2(
   bool C_alive
 );
 
+// unit test driver for the Aaron_shoots2 method
+void unitTest_Aaron_shoots2();
 
 // Method for Bob shooting (strategy 1)
 void Bob_shoots(
@@ -75,6 +84,8 @@ void Bob_shoots(
   bool C_alive
 );
 
+// unit test driver for the Bob_shoots method
+void unitTest_Bob_shoots();
 
 // Method for Charlie Shooting (strategy 1)
 void Charlie_shoots(
@@ -82,6 +93,8 @@ void Charlie_shoots(
   bool B_alive
 );
 
+// unit test driver for the Charlie_shoots method
+void unitTest_Charlie_shoots();
 
 // Method for increasing the score of the winning player player at the end of a round
 void update_score(
@@ -102,7 +115,12 @@ void reset_score(
 
 
 // Method for finding the percent win rate of a given player at the end of a set
-void get_win_rate();
+void print_win_rate(
+  int* player_scores[],
+  int player_index,
+  int total_rounds,
+  string player_name
+);
 
 
 // Method for running a single round of the game
@@ -127,7 +145,8 @@ void game_round(
 void game_set(
   int* points[],
   bool* players_alive[],
-  bool Aaron_strat2
+  bool Aaron_strat2,
+  int num_rounds
 );
 
 

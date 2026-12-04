@@ -7,6 +7,9 @@
 #include <assert.h>
 #include <ctime>
 
+#include <string>
+#include <cmath>
+
 // header files to include
 #include "standoff.h"
 
@@ -69,6 +72,12 @@ int main()
   // The shooting methods use rand() to determine whether each shot hits.
   srand(static_cast<unsigned int>(time(0)));
 
+  // !!!!!!!!!! - aliveArray and scoreArray need to contain pointers, but I'm not sure if
+  //              the arrays need to be pointers themselves.
+  //              It should be fine, we just need to be careful when passing the arrays
+  //              to the methods so that we pass the actual arrays and not the addresses of
+  //              the arrays.
+  
   // Create an array of pointers that stores whether each player is alive.
   // The elements are initialized to true so that the first round begins with
   // Aaron, Bob, and Charlie all alive.
@@ -84,13 +93,23 @@ int main()
     scoreArray[index] = new int(0);
   }
 
+  
+  /*
+    Call each of the five unit test drivers to ensure that the methods work correctly
+    (this is required by the homework instructions)
+    */
+
+  
+  
+  
+
   // call the method that runs a set of the game, for all rounds of which Aaron uses strategy one.
   // Passing false tells game_set that Aaron should use strategy one.
-  game_set(scoreArray, aliveArray, false);
+  game_set(scoreArray, aliveArray, false, SET_LENGTH);
 
   // call the method that runs a set of the game, for all rounds of which Aaron use strategy two.
   // Passing true tells game_set that Aaron should use strategy two.
-  game_set(scoreArray, aliveArray, true);
+  game_set(scoreArray, aliveArray, true, SET_LENGTH);
   
   // before the program ends, deallocate all pointer objects
   //    These pointer object should just be aliveArray and scoreArray
