@@ -53,16 +53,21 @@ using namespace std;
 //    This method will include a loop that repeatedly calls to the method that runs a single round
 //    of the game, followed by determining the percentage of rounds that each player won
 
+
+// The game has exactly three players: Aaron, Bob, and Charlie.
+// The same order is used in both pointer arrays throughout the program.
+const int PLAYER_COUNT = 3;
+
+// the number of rounds to be run in a single set
+const int SET_LENGTH = 1000;
+
+
 // main method
 int main()
 {
   // Seed the random-number generator once when the program begins.
   // The shooting methods use rand() to determine whether each shot hits.
   srand(static_cast<unsigned int>(time(0)));
-
-  // The game has exactly three players: Aaron, Bob, and Charlie.
-  // The same order is used in both pointer arrays throughout the program.
-  const int PLAYER_COUNT = 3;
 
   // Create an array of pointers that stores whether each player is alive.
   // The elements are initialized to true so that the first round begins with
