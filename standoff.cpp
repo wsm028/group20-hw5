@@ -257,7 +257,7 @@ void unitTest_Charlie_shoots() {
 //  (the same as the others; shoot at the best shot left alive other than yourself)
 void Aaron_shoots1(
     bool& B_alive, 
-    bool& C_alive,
+    bool& C_alive
   ) {
     
     /* Nevermind, apparently you can't declare a reference variable without initializing it
@@ -293,7 +293,7 @@ void Aaron_shoots1(
 //  (If Bob and Charlie are both still alive, hold your fire and let them attack each other)
 void Aaron_shoots2(
     bool& B_alive,
-    bool& C_alive,
+    bool& C_alive
   ) {
 
     // if both C_alive and B_alive are true, do nothing.
@@ -326,7 +326,7 @@ void Aaron_shoots2(
 // Method for Bob shooting
 void Bob_shoots(
     bool& A_alive,
-    bool& C_alive,
+    bool& C_alive
   ) {
     
     // if C_alive is true, the target is Charlie
@@ -351,7 +351,7 @@ void Bob_shoots(
 // Method for Charlie Shooting
 void Charlie_shoots(
     bool& A_alive,
-    bool& B_alive,
+    bool& B_alive
   ) {
     
     // If B_alive is true, shoot Bob
