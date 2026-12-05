@@ -124,6 +124,8 @@ void shoot_player(
 }
 */
 
+
+
 // Method for checking if there are at least two players in the game currently alive
 //   returns true if multiple players are alive
 //   returns false if only one player is left alive, in which case this round should end
@@ -162,6 +164,8 @@ bool at_least_two_alive(
     return false;
   }
 }
+
+
 
 // unit test driver for the at_least_two_alive method
 void unitTest_at_least_two_alive() {
@@ -229,7 +233,7 @@ void unitTest_at_least_two_alive() {
 
   // variable that contains the correct result for each iteration
   bool correct_result;
-
+  
   // for loop that repeats 8 times
   for (int i = 0; i < 8; i++) {
 
@@ -240,7 +244,8 @@ void unitTest_at_least_two_alive() {
 
     // reset the correct number of dead players to 0 for this test
     num_dead = 0;
-
+    
+    /*
     // if (i+1) % 2 is 1, Aaron is dead.
     if (((i+1) % 2) == 1) {
       Aaron_alive = false;
@@ -258,6 +263,14 @@ void unitTest_at_least_two_alive() {
       Charlie_alive = false;
       num_dead += 1;
     }
+    */
+
+    // use binary version of i to cycle through every possible combination of
+    // which players are alive and which players are dead.
+    Aaron_alive = (i & 1) != 0;
+    Bob_alive = (i & 2) != 0;
+    Charlie_alive = (i & 4) != 0;
+
 
     // for this test, print out which are alive and which are dead
     cout << "Case " << (i+1) << " ";
@@ -267,6 +280,7 @@ void unitTest_at_least_two_alive() {
     }
     else {
       cout << "Aaron dead";
+      num_dead += 1;
     }
     cout << ", ";
     if (Bob_alive) {
@@ -274,6 +288,7 @@ void unitTest_at_least_two_alive() {
     }
     else {
       cout << "Bob dead";
+      num_dead += 1;
     }
     cout << ", ";
     if (Charlie_alive) {
@@ -281,6 +296,7 @@ void unitTest_at_least_two_alive() {
     }
     else {
       cout << "Charlie dead";
+      num_dead += 1;
     }
     cout << endl;
     
@@ -293,7 +309,7 @@ void unitTest_at_least_two_alive() {
 
     // assert that at_least_two_alive for this iteration is equal to correct_result
     assert((at_least_two_alive(Aaron_alive, Bob_alive, Charlie_alive)) 
-            && "Something is wrong with the at_least_two_alive() method.")
+            && "Something is wrong with the at_least_two_alive() method.");
     
     // print that this case passed
     //    If the case hadn't passed, the code wouldn't have reached this point
@@ -312,39 +328,74 @@ void unitTest_at_least_two_alive() {
 
 // Unit test driver for Aaron's first strategy.
 void unitTest_Aaron_shoots1() {
+  
+  // Code that only works for one case that needs to be tested; this test driver must
+  // test all cases; all possible combinations of the two inputs
+  // See homework instructions document for required output formatting for unit test drivers
+  
   bool B_alive = true;
   bool C_alive = true;
   Aaron_shoots1(B_alive, C_alive);
   assert(B_alive == true && "Aaron's first target should be Charlie");
   cout << "Aaron_shoots1 test passed" << endl;
+  
+  /*
+  cout << "Case 1: Bob alive, Charlie alive" << endl;
+  
+  bool B_alive = true;
+  bool C_alive = true;
+  Aaron_shoots1(B_alive, C_alive);
+  assert(B_alive == true && "Aaron's first target should be Charlie");
+  
+  cout << "Aaron is shooting at Charlie." << endl;
+
+  //
+  if
+  */ 
+
 }
 
 // Unit test driver for Aaron's second strategy.
 void unitTest_Aaron_shoots2() {
+  
+  // Code that only works for one case that needs to be tested; this test driver must
+  // test all cases; all possible combinations of the two inputs
+  // See homework instructions document for required output formatting for unit test drivers
   bool B_alive = true;
   bool C_alive = true;
   Aaron_shoots2(B_alive, C_alive);
   assert(B_alive == true && C_alive == true &&
          "Aaron should hold fire when both targets are alive");
   cout << "Aaron_shoots2 test passed" << endl;
+
 }
 
 // Unit test driver for Bob's strategy.
 void unitTest_Bob_shoots() {
+
+  // Code that only works for one case that needs to be tested; this test driver must
+  // test all cases; all possible combinations of the two inputs
+  // See homework instructions document for required output formatting for unit test drivers
   bool A_alive = true;
   bool C_alive = true;
   Bob_shoots(A_alive, C_alive);
   assert(A_alive == true && "Bob should target Charlie first");
   cout << "Bob_shoots test passed" << endl;
+
 }
 
 // Unit test driver for Charlie's strategy.
 void unitTest_Charlie_shoots() {
+
+  // Code that only works for one case that needs to be tested; this test driver must
+  // test all cases; all possible combinations of the two inputs
+  // See homework instructions document for required output formatting for unit test drivers
   bool A_alive = true;
   bool B_alive = true;
   Charlie_shoots(A_alive, B_alive);
   assert(A_alive == true && "Charlie should target Bob first");
   cout << "Charlie_shoots test passed" << endl;
+
 }
 
 
@@ -394,7 +445,7 @@ void Aaron_shoots1(
 
 
 // unit test driver for the Aaron_shoots1 method
-void unitTest_Aaron_shoots1();
+//void unitTest_Aaron_shoots1();
 
 
 // Method for Aaron shooting using strategy 2
@@ -432,7 +483,7 @@ void Aaron_shoots2(
 
 
 // unit test driver for the Aaron_shoots2 method
-void unitTest_Aaron_shoots2();
+//void unitTest_Aaron_shoots2();
 
 
 // Method for Bob shooting
@@ -461,7 +512,7 @@ void Bob_shoots(
 
 
 // unit test driver for the Bob_shoots method
-void unitTest_Bob_shoots();
+//void unitTest_Bob_shoots();
 
 
 // Method for Charlie Shooting
