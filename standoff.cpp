@@ -180,10 +180,21 @@ void unitTest_at_least_two_alive() {
   //    !!!!!!!! - This would break if more players were added to the game,
   //               but I'm not worried about that right now.
 
+  
+  /*
   // boolean variables that contain whether a given player is dead or alive on a certain round
   bool Aaron_alive;
   bool Bob_alive;
   bool Charlie_alive;
+
+  // int that contains the number of people who should be dead on each test
+  int num_dead = 0;
+
+  // enable boolalpha so that booleans can be output like strings for this test
+  cout << std::boolalpha;
+
+  // variable that contains the correct result for each iteration
+  bool correct_result;
 
   // for loop that repeats 8 times
   for (int i = 0; i < 8; i++) {
@@ -203,8 +214,101 @@ void unitTest_at_least_two_alive() {
   }
 
   cout << "at_least_two_alive tests passed" << endl;
+  */
+
+  // boolean variables that contain whether a given player is dead or alive on a certain round
+  bool Aaron_alive;
+  bool Bob_alive;
+  bool Charlie_alive;
+
+  // int that contains the number of people who should be dead on each test
+  int num_dead = 0;
+
+  // enable boolalpha so that booleans can be output like strings for this test
+  cout << std::boolalpha;
+
+  // variable that contains the correct result for each iteration
+  bool correct_result;
+
+  // for loop that repeats 8 times
+  for (int i = 0; i < 8; i++) {
+
+    // set all players to alive by default
+    Aaron_alive = true;
+    Bob_alive = true;
+    Charlie_alive = true;
+
+    // reset the correct number of dead players to 0 for this test
+    num_dead = 0;
+
+    // if (i+1) % 2 is 1, Aaron is dead.
+    if (((i+1) % 2) == 1) {
+      Aaron_alive = false;
+      num_dead += 1;
+    }
+
+    // if ((i+1) / 2) % 2 is 1, Bob is dead.
+    if ((((i+1) / 2) % 2) == 1) {
+      Bob_alive = false;
+      num_dead += 1;
+    }
+
+    // if (((i+1) / 2) / 2) % 2 is 1, Charlie is dead.
+    if (((((i+1) / 2) / 2) % 2) == 1) {
+      Charlie_alive = false;
+      num_dead += 1;
+    }
+
+    // for this test, print out which are alive and which are dead
+    cout << "Case " << (i+1) << " ";
+    
+    if (Aaron_alive) {
+      cout << "Aaron alive";
+    }
+    else {
+      cout << "Aaron dead";
+    }
+    cout << ", ";
+    if (Bob_alive) {
+      cout << "Bob alive";
+    }
+    else {
+      cout << "Bob dead";
+    }
+    cout << ", ";
+    if (Charlie_alive) {
+      cout << "Charlie alive";
+    }
+    else {
+      cout << "Charlie dead";
+    }
+    cout << endl;
+    
+    
+    // Set what the correct result for this iteration is
+    correct_result = true;
+    if (num_dead > 1) {
+      correct_result = false;
+    }
+
+    // assert that at_least_two_alive for this iteration is equal to correct_result
+    assert((at_least_two_alive(Aaron_alive, Bob_alive, Charlie_alive)) 
+            && "Something is wrong with the at_least_two_alive() method.")
+    
+    // print that this case passed
+    //    If the case hadn't passed, the code wouldn't have reached this point
+    cout << "Case " << i << " test passed." << endl;
+
+  }
+  
+  // disable boolalpha
+  cout << std::noboolalpha
 
 }
+
+
+
+
 
 // Unit test driver for Aaron's first strategy.
 void unitTest_Aaron_shoots1() {
@@ -289,6 +393,10 @@ void Aaron_shoots1(
 }
 
 
+// unit test driver for the Aaron_shoots1 method
+void unitTest_Aaron_shoots1();
+
+
 // Method for Aaron shooting using strategy 2
 //  (If Bob and Charlie are both still alive, hold your fire and let them attack each other)
 void Aaron_shoots2(
@@ -323,6 +431,10 @@ void Aaron_shoots2(
 }
 
 
+// unit test driver for the Aaron_shoots2 method
+void unitTest_Aaron_shoots2();
+
+
 // Method for Bob shooting
 void Bob_shoots(
     bool& A_alive,
@@ -346,6 +458,10 @@ void Bob_shoots(
     //shoot_player(target_address, B_ACCURACY);
 
 }
+
+
+// unit test driver for the Bob_shoots method
+void unitTest_Bob_shoots();
 
 
 // Method for Charlie Shooting
