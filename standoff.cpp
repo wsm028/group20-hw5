@@ -193,18 +193,54 @@ void unitTest_at_least_two_alive() {
     Bob_alive = true;
     Charlie_alive = true;
 
-    // if (i+1) is greater than 4, charlie is dead.
-
-    //
-
-    //
-
-    // UNFINISHED
-
-
+    Aaron_alive = (i & 1) != 0;
+    Bob_alive = (i & 2) != 0;
+    Charlie_alive = (i & 4) != 0;
+    bool expected = (static_cast<int>(Aaron_alive) +
+                     static_cast<int>(Bob_alive) +
+                     static_cast<int>(Charlie_alive)) >= 2;
+    assert(at_least_two_alive(Aaron_alive, Bob_alive, Charlie_alive) == expected);
   }
-   
 
+  cout << "at_least_two_alive tests passed" << endl;
+
+}
+
+// Unit test driver for Aaron's first strategy.
+void unitTest_Aaron_shoots1() {
+  bool B_alive = true;
+  bool C_alive = true;
+  Aaron_shoots1(B_alive, C_alive);
+  assert(B_alive == true && "Aaron's first target should be Charlie");
+  cout << "Aaron_shoots1 test passed" << endl;
+}
+
+// Unit test driver for Aaron's second strategy.
+void unitTest_Aaron_shoots2() {
+  bool B_alive = true;
+  bool C_alive = true;
+  Aaron_shoots2(B_alive, C_alive);
+  assert(B_alive == true && C_alive == true &&
+         "Aaron should hold fire when both targets are alive");
+  cout << "Aaron_shoots2 test passed" << endl;
+}
+
+// Unit test driver for Bob's strategy.
+void unitTest_Bob_shoots() {
+  bool A_alive = true;
+  bool C_alive = true;
+  Bob_shoots(A_alive, C_alive);
+  assert(A_alive == true && "Bob should target Charlie first");
+  cout << "Bob_shoots test passed" << endl;
+}
+
+// Unit test driver for Charlie's strategy.
+void unitTest_Charlie_shoots() {
+  bool A_alive = true;
+  bool B_alive = true;
+  Charlie_shoots(A_alive, B_alive);
+  assert(A_alive == true && "Charlie should target Bob first");
+  cout << "Charlie_shoots test passed" << endl;
 }
 
 
@@ -297,7 +333,7 @@ void Bob_shoots(
     //    This condition does not depend on A_alive either way
     if (C_alive == true) {
       //target_address = C_alive;
-      shoot_player(C_address, B_ACCURACY);
+      shoot_player(C_alive, B_ACCURACY);
     }
 
     // if C_alive is false and A_alive is true, the target is Aaron
@@ -325,9 +361,9 @@ void Charlie_shoots(
     }
 
     // If A_alive is true and B_alive is false, shoot Aaron
-    if ((B_alive == false) && (A_alive == true) {
+    else if ((B_alive == false) && (A_alive == true)) {
       shoot_player(A_alive, C_ACCURACY);
-    })
+    }
 
 }
 
@@ -337,8 +373,8 @@ void reset_alive(
   ) {
 
     // loop through the array, set each value in the array to true
-    for (bool* player : players) {
-      *player = true;
+    for (int index = 0; index < 3; index++) {
+      *players[index] = true;
     }
 
 }
@@ -349,8 +385,8 @@ void reset_score(
   ) {
 
     // loop through the array, set each value in the array to 0
-    for (int* score: player_scores) {
-      *score = 0;
+    for (int index = 0; index < 3; index++) {
+      *player_scores[index] = 0;
     }
 
 }
@@ -375,6 +411,23 @@ void print_win_rate(
   cout << player_name << " won " << *player_scores[player_index] << "/" << total_rounds
       << " duels, or " << percent_wins << endl;
   
+}
+
+// Method for increasing the score of the winning player at the end of a round
+void update_score(
+    bool* alive_players[],
+    int* player_scores[]
+  ) {
+
+  int winner_index = -1;
+  for (int index = 0; index < 3; index++) {
+    if (*alive_players[index]) {
+      assert(winner_index == -1 && "There must be only one winner");
+      winner_index = index;
+    }
+  }
+  assert(winner_index >= 0 && "There must be a winner");
+  *player_scores[winner_index] += 1;
 }
 
 
@@ -404,7 +457,7 @@ void game_round(
 
         // check Aaron_strat2 to decide which strategy Aaron should use
         if (Aaron_strat2 == true) {
-          Aaron_shoots2(*players_alive[1], *players_alive[2])
+          Aaron_shoots2(*players_alive[1], *players_alive[2]);
         }
 
         else {
@@ -427,21 +480,7 @@ void game_round(
 
     // After the preceding loop exits, there should only be one player alive
 
-    // variable to store the index of whichever player won that game
-    int winner_index;
-
-    // determine which player is the only one remaining 
-    // by looping through the player array
-    for (int i = 0; i < (sizeof(players_alive) / sizeof(players_alive[0])); i++) {
-      
-      if (*players_alive[i] == true) {
-        winner_index = i;
-      }
- 
-    }
-
-    // increase the score of the winning player by 1
-    *points[winner_index] += 1;
+    update_score(players_alive, points);
 
 }
 
@@ -476,8 +515,8 @@ void game_set(
   // Might be useful to add an assert statement here to check that the total number of points
   // that all players have is actually equal to num_rounds
   int total_points = 0;
-  for (int* player_points : points) {
-    total_points += *player_points;
+  for (int index = 0; index < 3; index++) {
+    total_points += *points[index];
   }
   assert((total_points == num_rounds) && "Somehow an incorrect number of rounds was run in the set");
 

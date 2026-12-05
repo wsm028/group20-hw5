@@ -92,15 +92,17 @@ int main()
   for (int index = 0; index < PLAYER_COUNT; index++) {
     scoreArray[index] = new int(0);
   }
+
   
   /*
     Call each of the five unit test drivers to ensure that the methods work correctly
     (this is required by the homework instructions)
     */
-
-  
-  
-  
+  unitTest_at_least_two_alive();
+  unitTest_Aaron_shoots1();
+  unitTest_Aaron_shoots2();
+  unitTest_Bob_shoots();
+  unitTest_Charlie_shoots();
 
   // call the method that runs a set of the game, for all rounds of which Aaron uses strategy one.
   // Passing false tells game_set that Aaron should use strategy one.

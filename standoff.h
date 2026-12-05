@@ -40,9 +40,8 @@ bool get_shot_result(
 // Method for any player shooting another player;
 //  Actually updates the variables that control whether a player is alive or dead
 void shoot_player(
-  bool* players[],
-  int target_index,
-  int accuracy
+  bool& player_alive,
+  int shooter_accuracy
 );
 
 
@@ -61,8 +60,8 @@ void unitTest_at_least_two_alive();
 // Method for Aaron shooting using strategy 1 
 //  (the same as the others; shoot at the best shot left alive other than yourself)
 void Aaron_shoots1(
-  bool B_alive, 
-  bool C_alive
+  bool& B_alive,
+  bool& C_alive
 );
 
 // unit test driver for the Aaron_shoots1 method
@@ -71,8 +70,8 @@ void unitTest_Aaron_shoots1();
 // Method for Aaron shooting using strategy 2
 //  (If Bob and Charlie are both still alive, hold your fire and let them attack each other)
 void Aaron_shoots2(
-  bool B_alive,
-  bool C_alive
+  bool& B_alive,
+  bool& C_alive
 );
 
 // unit test driver for the Aaron_shoots2 method
@@ -80,8 +79,8 @@ void unitTest_Aaron_shoots2();
 
 // Method for Bob shooting (strategy 1)
 void Bob_shoots(
-  bool A_alive,
-  bool C_alive
+  bool& A_alive,
+  bool& C_alive
 );
 
 // unit test driver for the Bob_shoots method
@@ -89,8 +88,8 @@ void unitTest_Bob_shoots();
 
 // Method for Charlie Shooting (strategy 1)
 void Charlie_shoots(
-  bool A_alive,
-  bool B_alive
+  bool& A_alive,
+  bool& B_alive
 );
 
 // unit test driver for the Charlie_shoots method
