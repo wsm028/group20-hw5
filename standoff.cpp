@@ -232,7 +232,7 @@ void unitTest_at_least_two_alive() {
   cout << std::boolalpha;
 
   // variable that contains the correct result for each iteration
-  bool correct_result;
+  bool correct_result = true;
   
   // for loop that repeats 8 times
   for (int i = 0; i < 8; i++) {
@@ -308,7 +308,7 @@ void unitTest_at_least_two_alive() {
     }
 
     // assert that at_least_two_alive for this iteration is equal to correct_result
-    assert((at_least_two_alive(Aaron_alive, Bob_alive, Charlie_alive)) 
+    assert((at_least_two_alive(Aaron_alive, Bob_alive, Charlie_alive) == correct_result) 
             && "Something is wrong with the at_least_two_alive() method.");
     
     // print that this case passed
@@ -318,7 +318,7 @@ void unitTest_at_least_two_alive() {
   }
   
   // disable boolalpha
-  cout << std::noboolalpha
+  cout << std::noboolalpha;
 
 }
 
